@@ -59,25 +59,22 @@ HTML and CSS can be checked with the [Nu Html Checker](https://validator.github.
 java -jar vnu.jar --also-check-css --skip-non-html .
 ```
 
-## GitHub Pages
+## Domain
 
-1. In the repository settings, set Pages to deploy from the `main` branch, folder `/` (root).
-2. Set the custom domain to `kreyerlabs.com`. That domain is already in `CNAME`.
-3. At the DNS host, point the apex at GitHub Pages with all four `A` records and, if you want IPv6, all four `AAAA` records:
+GitHub Pages is enabled for this repository and uses `kreyerlabs.com` (`CNAME`).
 
-   - `185.199.108.153`
-   - `185.199.109.153`
-   - `185.199.110.153`
-   - `185.199.111.153`
-   - `2606:50c0:8000::153`
-   - `2606:50c0:8001::153`
-   - `2606:50c0:8002::153`
-   - `2606:50c0:8003::153`
+For `www.kreyerlabs.com`, the DNS host needs a `CNAME` record for `www` pointing at `bkreyer32.github.io`, not at `kreyerlabs.com`. The apex needs these `A` records, and these `AAAA` records for IPv6:
 
-4. For `www`, add a `CNAME` record for `www.kreyerlabs.com` pointing at `bkreyer32.github.io`. Point it at that GitHub Pages host, not at `kreyerlabs.com`. With the apex set as the custom domain, GitHub Pages redirects `https://www.kreyerlabs.com` to `https://kreyerlabs.com`.
-5. After the certificate is issued, turn on Enforce HTTPS.
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
+- `2606:50c0:8000::153`
+- `2606:50c0:8001::153`
+- `2606:50c0:8002::153`
+- `2606:50c0:8003::153`
 
-Add the custom domain in the repository before changing DNS. Verify the domain so another GitHub repository cannot claim it.
+With both names pointed at GitHub Pages, `https://www.kreyerlabs.com` redirects to `https://kreyerlabs.com`. Enforce HTTPS in the repository settings once the certificate is available.
 
 ## Brand files
 
