@@ -82,8 +82,8 @@ Charcoal `#111827` and orange `#F97316`.
 
 | File | Use |
 | --- | --- |
-| `assets/brand/logo-light.png` | Header. Transparent, for light backgrounds. |
-| `assets/brand/logo-dark.png` | Footer. Transparent, for the charcoal background. |
+| `assets/brand/logo-light.png` | Transparent wordmark for light backgrounds. |
+| `assets/brand/logo-dark.png` | Header and footer. Transparent wordmark for the dark theme. |
 | `assets/brand/logo-on-white.png` | Logo on a white plate. Used for the social preview image. |
 | `assets/brand/logo-on-dark.png` | Logo on a charcoal plate. |
 | `favicon.ico`, `assets/favicon-16.png`, `assets/favicon-32.png`, `apple-touch-icon.png` | Icons generated from the K mark in the logo. |
