@@ -8,8 +8,10 @@ No build step is required to publish. GitHub Pages serves the files in the repos
 
 | URL | File | Contents |
 | --- | --- | --- |
-| `/` | `index.html` | Home and about: the company, the founder, and the focus on careful, privacy-respecting iPhone apps |
+| `/` | `index.html` | Home: a $500 app discovery offer, the company, and a link to the apps page |
 | `/apps/` | `apps/index.html` | Train 21: Blackjack Trainer |
+| `/custom-apps/` | `custom-apps/index.html` | $500 discovery, credited toward a build within 60 days. Builds from $2,500 |
+| `/terms/` | `terms/index.html` | Custom App Request Terms |
 | `/privacy/` | `privacy/index.html` | Privacy policy for this website |
 | `/train21/privacy/` | `train21/privacy/index.html` | Privacy policy for Train 21 |
 | `/support/` | `support/index.html` | Company support |
@@ -27,7 +29,7 @@ The contact and support address is stored in one place:
 
 Current contact address: `brett@kreyerlabs.com`.
 
-Every page shows that address from a `data-contact-email` span, including the footer, Contact, Support, both Train 21 pages, and both privacy policies. To change it:
+Every page shows that address from a `data-contact-email` span, including the footer, Contact, Support, Custom Apps, Custom App Terms, both Train 21 pages, and both privacy policies. The custom apps page also uses that address in a `mailto:` link with the subject `App idea`. The prefilled prompts for that email are only in `includes/app-idea-mailto.txt`. After editing them, run `python3 scripts/apply-app-idea-mailto.py`. The Custom App Request Terms are only in `terms/index.html`. To change the address:
 
 1. Replace the address in `includes/contact-email.txt`. The file should contain only the new address, then a newline.
 2. From the repository root, run `python3 scripts/apply-contact-email.py`.

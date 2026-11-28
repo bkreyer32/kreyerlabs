@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
@@ -26,6 +26,8 @@ REQUIRED = [
     "privacy/index.html",
     "support/index.html",
     "contact/index.html",
+    "custom-apps/index.html",
+    "terms/index.html",
     "train21/privacy/index.html",
     "train21/support/index.html",
     "assets/css/site.css",
@@ -36,6 +38,7 @@ REQUIRED = [
     "CNAME",
     ".nojekyll",
     "includes/contact-email.txt",
+    "includes/app-idea-mailto.txt",
     "robots.txt",
     "sitemap.xml",
 ]
@@ -45,11 +48,18 @@ CURRENT = {
     "privacy/index.html": "/privacy/",
     "support/index.html": "/support/",
     "contact/index.html": "/contact/",
+    "custom-apps/index.html": "/custom-apps/",
+    "terms/index.html": None,
     "train21/privacy/index.html": None,
     "train21/support/index.html": None,
     "404.html": None,
 }
-NAV_HREFS = ["/", "/apps/", "/privacy/", "/support/", "/contact/"]
+NAV_HREFS = ["/", "/apps/", "/custom-apps/", "/privacy/", "/support/", "/contact/"]
+# Custom-app pages may describe the discovery offer. Other pages may not.
+CONSULT_ALLOWED = {
+    "custom-apps/index.html",
+    "terms/index.html",
+}
 HOSTS = {"kreyerlabs.com", "www.kreyerlabs.com"}
 BANNED = (
     "googletagmanager",
@@ -169,8 +179,10 @@ def check_links(errors, parsed):
         rel = path.relative_to(ROOT).as_posix()
         for tag, _name, value in parser.refs:
             if value.startswith(("mailto:", "tel:")):
-                if value.startswith("mailto:") and value[7:] != load_email():
-                    err(errors, f"{rel} has a mailto address that is not the shared contact address.")
+                if value.startswith("mailto:"):
+                    address = value[7:].split("?", 1)[0]
+                    if address != load_email():
+                        err(errors, f"{rel} has a mailto address that is not the shared contact address.")
                 continue
             if value.lower().startswith("javascript:"):
                 err(errors, f"{rel} has a javascript URL.")
@@ -331,7 +343,11 @@ def check_files(errors, email):
         for found in EMAIL_RE.findall(text):
             if found != email:
                 err(errors, f"{rel} contains a different email address ({found}).")
-        if path.suffix in {".html", ".md"} and CONSULT_RE.search(text):
+        if (
+            path.suffix in {".html", ".md"}
+            and rel not in CONSULT_ALLOWED
+            and CONSULT_RE.search(text)
+        ):
             err(errors, f"{rel} mentions a disallowed offering.")
         lowered = text.lower()
         for token in BANNED:
@@ -339,6 +355,29 @@ def check_files(errors, email):
                 err(errors, f"{rel} references {token}.")
         if "<script" in LDJSON_RE.sub("", text).lower():
             err(errors, f"{rel} contains a script tag.")
+
+
+def check_app_idea_mailto(errors, parsed, email):
+    """The prefilled Request an app body has one source file."""
+    path = ROOT / "includes" / "app-idea-mailto.txt"
+    raw = path.read_text(encoding="utf-8")
+    if raw == "" or not raw.endswith("\n"):
+        err(errors, "includes/app-idea-mailto.txt must be the email body and end with a newline.")
+        return
+    expected = (
+        f"mailto:{email}?subject={quote('App idea', safe='')}"
+        f"&body={quote(raw, safe='')}"
+    )
+    if len(expected) > 1800:
+        err(errors, f"The Request an app mailto href is {len(expected)} characters. Keep it at or under 1800.")
+    page = ROOT / "custom-apps" / "index.html"
+    parser = parsed.get(page)
+    if parser is None:
+        err(errors, "custom-apps/index.html is missing, so the Request an app mailto was not checked.")
+        return
+    found = [value for _tag, _name, value in parser.refs if value.startswith("mailto:") and "subject=" in value]
+    if found != [expected]:
+        err(errors, "The Request an app mailto does not match includes/app-idea-mailto.txt. Run python3 scripts/apply-app-idea-mailto.py.")
 
 
 def main():
@@ -360,6 +399,7 @@ def main():
         err(errors, f"Unexpected HTML files: {sorted(found - known)} missing {sorted(known - found)}")
     parsed = parse_pages(files)
     check_links(errors, parsed)
+    check_app_idea_mailto(errors, parsed, email)
     check_structure(errors, parsed, email)
     check_reachable(errors, parsed)
     check_files(errors, email)
