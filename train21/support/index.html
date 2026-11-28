@@ -38,10 +38,25 @@
       <a class="logo" href="/">
         <img src="/assets/brand/logo-dark.png" width="2208" height="510" alt="Kreyer Labs">
       </a>
-      <nav class="site-nav" aria-label="Primary">
+            <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/apps/">Apps</a></li>
+          <li class="nav-apps">
+            <a href="/apps/">Apps</a>
+            <details>
+              <summary aria-controls="app-menu">
+                <span class="visually-hidden">App pages</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </summary>
+            </details>
+            <ul class="nav-menu" id="app-menu">
+              <li><a href="/apps/">All apps</a></li>
+              <li><a href="/apps/train-21/">Train 21</a></li>
+              <li><a href="/apps/station-eight/">Station Eight</a></li>
+              <li><a href="/apps/barnhaven/">Barnhaven</a></li>
+            </ul>
+          </li>
+          <li><a href="/custom-apps/">Custom Apps</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/support/">Support</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -106,6 +121,7 @@
       <nav aria-label="Footer">
         <ul class="footer-nav">
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Custom App Terms</a></li>
           <li><a href="/support/">Support</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>

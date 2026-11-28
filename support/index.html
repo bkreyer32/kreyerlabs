@@ -9,11 +9,11 @@
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Support — Kreyer Labs</title>
-  <meta name="description" content="Support for Kreyer Labs and Train 21: Blackjack Trainer, including how to restore a purchase and back up practice stats.">
+  <meta name="description" content="Help for Kreyer Labs apps: Train 21, Station Eight, and Barnhaven.">
   <link rel="canonical" href="https://kreyerlabs.com/support/">
   <meta property="og:site_name" content="Kreyer Labs">
   <meta property="og:title" content="Support — Kreyer Labs">
-  <meta property="og:description" content="Support for Kreyer Labs and Train 21: Blackjack Trainer, including how to restore a purchase and back up practice stats.">
+  <meta property="og:description" content="Help for Kreyer Labs apps: Train 21, Station Eight, and Barnhaven.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kreyerlabs.com/support/">
   <meta property="og:image" content="https://kreyerlabs.com/assets/brand/og.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Kreyer Labs. Virginia limited liability company.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Support — Kreyer Labs">
-  <meta name="twitter:description" content="Support for Kreyer Labs and Train 21: Blackjack Trainer, including how to restore a purchase and back up practice stats.">
+  <meta name="twitter:description" content="Help for Kreyer Labs apps: Train 21, Station Eight, and Barnhaven.">
   <meta name="twitter:image" content="https://kreyerlabs.com/assets/brand/og.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -41,7 +41,22 @@
       <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/apps/">Apps</a></li>
+          <li class="nav-apps">
+            <a href="/apps/">Apps</a>
+            <details>
+              <summary aria-controls="app-menu">
+                <span class="visually-hidden">App pages</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </summary>
+            </details>
+            <ul class="nav-menu" id="app-menu">
+              <li><a href="/apps/">All apps</a></li>
+              <li><a href="/apps/train-21/">Train 21</a></li>
+              <li><a href="/apps/station-eight/">Station Eight</a></li>
+              <li><a href="/apps/barnhaven/">Barnhaven</a></li>
+            </ul>
+          </li>
+          <li><a href="/custom-apps/">Custom Apps</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/support/" aria-current="page">Support</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -51,33 +66,44 @@
   </header>
   <main id="content">
     <article class="page-intro">
-      <div class="wrap measure">
+      <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
             <li aria-current="page">Support</li>
           </ol>
         </nav>
-        <h1>Support</h1>
-        <p class="lede">Questions about Kreyer Labs, this website, or Train 21 go to one address.</p>
-        <h2>Contact</h2>
-        <p>Email <span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span>. There is no contact form. A message is used only to reply.</p>
-        <p>You can also write to the mailing and business address:</p>
-        <address class="address-block">
-          Kreyer Labs LLC<br>
-          8401 Mayland Dr #10199<br>
-          Richmond, VA 23294<br>
-          USA
-        </address>
-        <h2>Train 21: Blackjack Trainer</h2>
-        <p>Train 21 is coming soon to the App Store for iPhone. It is not available for download yet. The Train 21 support page explains how to restore a purchase, how to back up or move practice stats, and answers common questions. It uses the same email address as the rest of Kreyer Labs.</p>
-        <ul>
-          <li><a href="/train21/support/">Train 21 support</a></li>
-          <li><a href="/train21/privacy/">Train 21 privacy policy</a></li>
-          <li><a href="/apps/#train-21">About the app</a></li>
-        </ul>
-        <h2>This website</h2>
-        <p>The site is static. It does not use cookies or analytics. The <a href="/privacy/">privacy policy</a> describes what the website does with a message you send.</p>
+        <div class="measure">
+          <h1>Support</h1>
+          <p class="lede">Help for the Kreyer Labs apps.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h2>Train 21</h2>
+            <p><span class="badge badge-soon">Coming soon</span></p>
+            <ul>
+              <li><a href="/train21/support/">Train 21 support</a></li>
+              <li><a href="/train21/privacy/">Train 21 privacy policy</a></li>
+              <li><a href="/apps/train-21/">About Train 21</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Station Eight</h2>
+            <p><span class="badge badge-testing">In testing</span></p>
+            <p>Privacy policy and support coming before launch.</p>
+            <p><a href="/apps/station-eight/">About Station Eight</a></p>
+          </article>
+          <article class="card">
+            <h2>Barnhaven</h2>
+            <p><span class="badge badge-testing">In testing</span></p>
+            <p>Privacy policy and support coming before launch.</p>
+            <p><a href="/apps/barnhaven/">About Barnhaven</a></p>
+          </article>
+        </div>
+        <div class="measure">
+          <p>This website is static and uses no cookies or analytics. Read the <a href="/privacy/">privacy policy</a>.</p>
+          <p>Still stuck? Email <span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span>.</p>
+        </div>
       </div>
     </article>
   </main>
@@ -101,6 +127,7 @@
       <nav aria-label="Footer">
         <ul class="footer-nav">
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Custom App Terms</a></li>
           <li><a href="/support/">Support</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
