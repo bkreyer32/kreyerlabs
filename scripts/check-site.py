@@ -30,6 +30,10 @@ REQUIRED = [
     "terms/index.html",
     "train21/privacy/index.html",
     "train21/support/index.html",
+    "station-eight/privacy/index.html",
+    "station-eight/support/index.html",
+    "barnhaven/privacy/index.html",
+    "barnhaven/support/index.html",
     "assets/css/site.css",
     "assets/brand/logo-light.png",
     "assets/brand/logo-dark.png",
@@ -55,6 +59,10 @@ CURRENT = {
     "terms/index.html": None,
     "train21/privacy/index.html": None,
     "train21/support/index.html": None,
+    "station-eight/privacy/index.html": None,
+    "station-eight/support/index.html": None,
+    "barnhaven/privacy/index.html": None,
+    "barnhaven/support/index.html": None,
     "404.html": None,
 }
 NAV_HREFS = [
