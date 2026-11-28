@@ -49,18 +49,33 @@ CURRENT = {
     "support/index.html": "/support/",
     "contact/index.html": "/contact/",
     "custom-apps/index.html": "/custom-apps/",
+    "apps/train-21/index.html": "/apps/train-21/",
+    "apps/station-eight/index.html": "/apps/station-eight/",
+    "apps/barnhaven/index.html": "/apps/barnhaven/",
     "terms/index.html": None,
     "train21/privacy/index.html": None,
     "train21/support/index.html": None,
     "404.html": None,
 }
-NAV_HREFS = ["/", "/apps/", "/custom-apps/", "/privacy/", "/support/", "/contact/"]
+NAV_HREFS = [
+    "/",
+    "/apps/",
+    "/apps/",
+    "/apps/train-21/",
+    "/apps/station-eight/",
+    "/apps/barnhaven/",
+    "/custom-apps/",
+    "/privacy/",
+    "/support/",
+    "/contact/",
+]
 # Custom-app pages may describe the discovery offer. Other pages may not.
 CONSULT_ALLOWED = {
     "custom-apps/index.html",
     "terms/index.html",
 }
 HOSTS = {"kreyerlabs.com", "www.kreyerlabs.com"}
+OFFSITE_HOSTS = {"barnhaven.app"}
 BANNED = (
     "googletagmanager",
     "google-analytics",
@@ -190,6 +205,8 @@ def check_links(errors, parsed):
             parsed_url = urlparse(value)
             if parsed_url.scheme in {"http", "https"}:
                 if parsed_url.netloc not in HOSTS:
+                    if parsed_url.netloc in OFFSITE_HOSTS:
+                        continue
                     err(errors, f"{rel} links off the site: {value}")
                     continue
                 target_path = parsed_url.path or "/"

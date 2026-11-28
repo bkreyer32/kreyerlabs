@@ -9,11 +9,11 @@
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Custom apps — Kreyer Labs</title>
-  <meta name="description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Richmond, Virginia.">
+  <meta name="description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Virginia.">
   <link rel="canonical" href="https://kreyerlabs.com/custom-apps/">
   <meta property="og:site_name" content="Kreyer Labs">
   <meta property="og:title" content="Custom apps — Kreyer Labs">
-  <meta property="og:description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Richmond, Virginia.">
+  <meta property="og:description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Virginia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kreyerlabs.com/custom-apps/">
   <meta property="og:image" content="https://kreyerlabs.com/assets/brand/og.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Kreyer Labs. Virginia limited liability company.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Custom apps — Kreyer Labs">
-  <meta name="twitter:description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Richmond, Virginia.">
+  <meta name="twitter:description" content="$500 discovery, credited toward your build within 60 days. Fixed-price builds from $2,500. Kreyer Labs LLC, Virginia.">
   <meta name="twitter:image" content="https://kreyerlabs.com/assets/brand/og.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -38,10 +38,24 @@
       <a class="logo" href="/">
         <img src="/assets/brand/logo-dark.png" width="2208" height="510" alt="Kreyer Labs">
       </a>
-      <nav class="site-nav" aria-label="Primary">
+            <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/apps/">Apps</a></li>
+          <li class="nav-apps">
+            <a href="/apps/">Apps</a>
+            <details>
+              <summary aria-controls="app-menu">
+                <span class="visually-hidden">App pages</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </summary>
+            </details>
+            <ul class="nav-menu" id="app-menu">
+              <li><a href="/apps/">All apps</a></li>
+              <li><a href="/apps/train-21/">Train 21</a></li>
+              <li><a href="/apps/station-eight/">Station Eight</a></li>
+              <li><a href="/apps/barnhaven/">Barnhaven</a></li>
+            </ul>
+          </li>
           <li><a href="/custom-apps/" aria-current="page">Custom Apps</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/support/">Support</a></li>

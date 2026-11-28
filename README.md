@@ -8,15 +8,18 @@ No build step is required to publish. GitHub Pages serves the files in the repos
 
 | URL | File | Contents |
 | --- | --- | --- |
-| `/` | `index.html` | Home: a $500 app discovery offer, the company, and a link to the apps page |
-| `/apps/` | `apps/index.html` | Train 21: Blackjack Trainer |
+| `/` | `index.html` | Home: the apps, the company, and a link to custom-app work |
+| `/apps/` | `apps/index.html` | Train 21, Station Eight, and Barnhaven |
+| `/apps/train-21/` | `apps/train-21/index.html` | Train 21: Blackjack Trainer |
+| `/apps/station-eight/` | `apps/station-eight/index.html` | Station Eight |
+| `/apps/barnhaven/` | `apps/barnhaven/index.html` | Barnhaven |
 | `/custom-apps/` | `custom-apps/index.html` | $500 discovery, credited toward a build within 60 days. Builds from $2,500 |
 | `/terms/` | `terms/index.html` | Custom App Request Terms |
 | `/privacy/` | `privacy/index.html` | Privacy policy for this website |
 | `/train21/privacy/` | `train21/privacy/index.html` | Privacy policy for Train 21 |
-| `/support/` | `support/index.html` | Company support |
+| `/support/` | `support/index.html` | Help for people using the apps |
 | `/train21/support/` | `train21/support/index.html` | Train 21 support and FAQ |
-| `/contact/` | `contact/index.html` | Email and mailing address |
+| `/contact/` | `contact/index.html` | Email, custom app ideas, and the mailing address |
 | (unknown URL) | `404.html` | Not found. Paths inside this file are root-absolute so they still work when GitHub Pages serves it for a missing URL. |
 
 Clean URLs are folders with `index.html`. `.nojekyll` is present so GitHub Pages does not run Jekyll.

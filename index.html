@@ -9,11 +9,11 @@
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Kreyer Labs LLC</title>
-  <meta name="description" content="Kreyer Labs LLC is a Virginia limited liability company that designs and builds iPhone apps. The founder is Brett Kreyer. The focus is careful, privacy-respecting software.">
+  <meta name="description" content="Kreyer Labs is a small, independent app studio in Virginia. We design and build our own iPhone apps, and we can build yours too.">
   <link rel="canonical" href="https://kreyerlabs.com/">
   <meta property="og:site_name" content="Kreyer Labs">
   <meta property="og:title" content="Kreyer Labs LLC">
-  <meta property="og:description" content="Kreyer Labs LLC is a Virginia limited liability company that designs and builds iPhone apps. The founder is Brett Kreyer. The focus is careful, privacy-respecting software.">
+  <meta property="og:description" content="Kreyer Labs is a small, independent app studio in Virginia. We design and build our own iPhone apps, and we can build yours too.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kreyerlabs.com/">
   <meta property="og:image" content="https://kreyerlabs.com/assets/brand/og.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Kreyer Labs. Virginia limited liability company.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kreyer Labs LLC">
-  <meta name="twitter:description" content="Kreyer Labs LLC is a Virginia limited liability company that designs and builds iPhone apps. The founder is Brett Kreyer. The focus is careful, privacy-respecting software.">
+  <meta name="twitter:description" content="Kreyer Labs is a small, independent app studio in Virginia. We design and build our own iPhone apps, and we can build yours too.">
   <meta name="twitter:image" content="https://kreyerlabs.com/assets/brand/og.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -58,7 +58,21 @@
       <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="/" aria-current="page">Home</a></li>
-          <li><a href="/apps/">Apps</a></li>
+          <li class="nav-apps">
+            <a href="/apps/">Apps</a>
+            <details>
+              <summary aria-controls="app-menu">
+                <span class="visually-hidden">App pages</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </summary>
+            </details>
+            <ul class="nav-menu" id="app-menu">
+              <li><a href="/apps/">All apps</a></li>
+              <li><a href="/apps/train-21/">Train 21</a></li>
+              <li><a href="/apps/station-eight/">Station Eight</a></li>
+              <li><a href="/apps/barnhaven/">Barnhaven</a></li>
+            </ul>
+          </li>
           <li><a href="/custom-apps/">Custom Apps</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/support/">Support</a></li>
@@ -70,61 +84,82 @@
   <main id="content">
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">Kreyer Labs LLC · Richmond, Virginia</p>
-        <h1>Have an app idea? We'll map it out.</h1>
-        <p class="lede">Tell us your idea. For $500 we'll send back a spec, plan, timeline and fixed price, credited toward your build. Builds start at $2,500.</p>
+        <p class="eyebrow">KREYER LABS LLC · VIRGINIA</p>
+        <h1>iPhone apps, made with care.</h1>
+        <p class="lede">We build our own apps, and we can build yours too.</p>
         <div class="actions">
-          <a class="button" href="/custom-apps/">Request an app</a>
-          <a class="button button-secondary" href="/apps/">See our apps</a>
+          <a class="button" href="/apps/">See our apps</a>
+          <a class="button button-secondary" href="/custom-apps/">Request a custom app</a>
         </div>
+        <ul class="app-strip">
+          <li>
+            <a href="/apps/train-21/">
+              <img class="app-icon" src="/assets/apps/train-21.png" width="128" height="128" alt="Train 21">
+              <span aria-hidden="true">Train 21</span>
+            </a>
+          </li>
+          <li>
+            <a href="/apps/station-eight/">
+              <img class="app-icon" src="/assets/apps/station-eight.png" width="128" height="128" alt="Station Eight">
+              <span aria-hidden="true">Station Eight</span>
+            </a>
+          </li>
+          <li>
+            <a href="/apps/barnhaven/">
+              <img class="app-icon" src="/assets/apps/barnhaven.png" width="128" height="128" alt="Barnhaven">
+              <span aria-hidden="true">Barnhaven</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
     <section class="section" id="about">
-      <div class="wrap split">
-        <div>
-          <h2>About</h2>
-          <p>Kreyer Labs LLC was formed on November 28, 2026. The founder is Brett Kreyer.</p>
-          <p>The mailing and business address is 8401 Mayland Dr #10199, Richmond, VA 23294, USA.</p>
+      <div class="wrap">
+        <div class="measure">
+          <h2>About Kreyer Labs</h2>
+          <p>Kreyer Labs is a small, independent app studio based in Virginia. We design and build our own iPhone apps, starting with Train 21, with more on the way. We keep them simple, focused, and free of clutter.</p>
+          <p>We also take on a small number of custom app projects. Tell us your idea, and our paid discovery step gives you a clear spec, plan, timeline, and price before any build starts. <a href="/custom-apps/">See how custom apps work →</a></p>
+          <p>Kreyer Labs LLC is owned and run by Brett Kreyer, an engineer who has spent his career making complex data systems work reliably. Reach us any time at <span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span>.</p>
         </div>
-        <div>
-          <h2>Company facts</h2>
-          <dl class="facts">
-            <div>
-              <dt>Legal name</dt>
-              <dd>Kreyer Labs LLC</dd>
-            </div>
-            <div>
-              <dt>Organization</dt>
-              <dd>Virginia limited liability company</dd>
-            </div>
-            <div>
-              <dt>Formed</dt>
-              <dd>November 28, 2026</dd>
-            </div>
-            <div>
-              <dt>Founder</dt>
-              <dd>Brett Kreyer</dd>
-            </div>
-            <div>
-              <dt>Work</dt>
-              <dd>iPhone apps</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span></dd>
-            </div>
-            <div>
-              <dt>Mailing and business address</dt>
-              <dd>8401 Mayland Dr #10199, Richmond, VA 23294, USA</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="apps">
-      <div class="wrap measure">
-        <p>Our iPhone apps are listed on their own page.</p>
-        <p><a href="/apps/">See our apps</a></p>
+        <h2>Company facts</h2>
+        <dl class="facts">
+          <div>
+            <dt>Legal name</dt>
+            <dd>Kreyer Labs LLC</dd>
+          </div>
+          <div>
+            <dt>Company type</dt>
+            <dd>Virginia limited liability company</dd>
+          </div>
+          <div>
+            <dt>Formed</dt>
+            <dd>November 28, 2026</dd>
+          </div>
+          <div>
+            <dt>Virginia SCC ID</dt>
+            <dd>12110516</dd>
+          </div>
+          <div>
+            <dt>Owner</dt>
+            <dd>Brett Kreyer</dd>
+          </div>
+          <div>
+            <dt>What we do</dt>
+            <dd>We design and publish our own iPhone apps, starting with Train 21. We also build small custom iPhone apps for clients: a paid discovery step first, with a clear spec, plan, timeline, and price, then the build.</dd>
+          </div>
+          <div>
+            <dt>Apps</dt>
+            <dd>Train 21 (coming soon to the App Store)</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span></dd>
+          </div>
+          <div>
+            <dt>Mailing address</dt>
+            <dd>8401 Mayland Dr #10199, Richmond, VA 23294, USA</dd>
+          </div>
+        </dl>
       </div>
     </section>
     <section class="section" id="privacy-approach">
