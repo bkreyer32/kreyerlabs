@@ -1,20 +1,20 @@
 /* Kreyer Labs
-   Brand colors: charcoal #111827 and orange #F97316.
-   --orange-mark and --orange-ink are that orange, darkened only enough
-   for marks and small text on the light background. The contact address
-   is not stored in this file. */
+   Dark theme. Brand charcoal #111827 and orange #F97316,
+   with deeper charcoal for the page and lighter orange tints
+   where small text needs them. The contact address is not stored here. */
 
 :root {
   --charcoal: #111827;
-  --orange: #F97316;
-  --orange-mark: #EA580C;
-  --orange-ink: #9A3412;
-  --paper: #F6F4F1;
-  --ink: #111827;
-  --muted: #3F4A5A;
-  --line: #E4E0DA;
-  --soft: #E5E7EB;
-  color-scheme: light;
+  --deep: #070b14;
+  --orange: #f97316;
+  --orange-hot: #fb923c;
+  --orange-tint: #fdba74;
+  --ink: #f8fafc;
+  --soft: #d1d5db;
+  --muted: #9ca3af;
+  --line: rgba(249, 115, 22, 0.35);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
 }
 
 *,
@@ -35,14 +35,33 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background-color: var(--deep);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
+  background-image:
+    radial-gradient(rgba(249, 115, 22, 0.45) 1px, transparent 1.2px),
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px, 88px 88px, 88px 88px;
+  background-position: 0 0, 0 0, 0 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(249, 115, 22, 0.22), transparent 58%),
+    radial-gradient(ellipse 36% 28% at 100% 8%, rgba(249, 115, 22, 0.1), transparent 70%);
 }
 
 main {
+  position: relative;
+  z-index: 1;
   flex: 1 0 auto;
 }
 
@@ -52,18 +71,22 @@ img {
 }
 
 a {
-  color: var(--charcoal);
+  color: var(--orange-tint);
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--orange-mark);
+  text-decoration-color: var(--orange);
   text-underline-offset: 0.16em;
 }
 
 a:visited {
-  color: var(--charcoal);
+  color: var(--orange-tint);
+}
+
+a:hover {
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 3px solid var(--charcoal);
+  outline: 3px solid #fff;
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--orange);
 }
@@ -81,6 +104,7 @@ a:visited {
   padding: 0.65rem 1rem;
   background: var(--orange);
   color: var(--charcoal);
+  font-family: var(--mono);
   font-weight: 700;
   text-decoration: none;
   border-radius: 0.5rem;
@@ -112,20 +136,21 @@ a:visited {
 h1,
 h2,
 h3 {
-  line-height: 1.15;
-  font-weight: 700;
+  line-height: 1.12;
+  font-weight: 750;
   overflow-wrap: break-word;
+  color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(2.05rem, 1.35rem + 2.6vw, 3.25rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.15rem, 1.2rem + 3vw, 3.5rem);
+  letter-spacing: -0.04em;
   margin: 0 0 0.75rem;
 }
 
 h2 {
-  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.85rem);
+  letter-spacing: -0.03em;
   margin: 2rem 0 0.75rem;
 }
 
@@ -139,15 +164,29 @@ p {
 }
 
 .lede {
-  font-size: 1.25rem;
-  line-height: 1.45;
+  font-size: 1.28rem;
+  line-height: 1.4;
   max-width: 40rem;
+  color: var(--ink);
+}
+
+.eyebrow,
+.crumbs,
+.facts dt,
+.address-label,
+.updated,
+.site-nav a,
+.footer-nav a {
+  font-family: var(--mono);
 }
 
 .eyebrow {
-  margin: 0 0 0.35rem;
-  color: var(--orange-ink);
+  margin: 0 0 0.5rem;
+  color: var(--orange);
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
 }
 
 .updated,
@@ -159,10 +198,12 @@ p {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #fff;
-  border-top: 4px solid var(--orange);
+  background: rgba(7, 11, 20, 0.92);
+  border-top: 3px solid var(--orange);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   padding-top: env(safe-area-inset-top);
+  backdrop-filter: blur(14px);
 }
 
 .header-inner {
@@ -206,44 +247,73 @@ p {
   align-items: center;
   min-height: 44px;
   padding: 0.2rem 0.75rem;
-  color: var(--charcoal);
+  color: var(--soft);
   font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   text-decoration: none;
   border-radius: 0.6rem;
 }
 
 .site-nav a:hover {
-  background: var(--paper);
+  color: var(--orange-tint);
+  background: rgba(249, 115, 22, 0.1);
 }
 
 .site-nav a[aria-current="page"] {
+  color: var(--orange);
   font-weight: 700;
   border-radius: 0;
-  box-shadow: inset 0 -3px 0 var(--orange-mark);
+  box-shadow: inset 0 -3px 0 var(--orange);
+  background: transparent;
 }
 
 .hero {
-  background: var(--charcoal);
-  color: #fff;
-  padding: clamp(2.25rem, 6vw, 4.5rem) 0;
+  position: relative;
+  padding: clamp(2.75rem, 7vw, 5.5rem) 0 clamp(2.25rem, 5vw, 4rem);
+  overflow: hidden;
 }
 
-.hero h1,
-.hero .lede {
-  color: #fff;
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -30%;
+  width: min(42rem, 80vw);
+  height: min(42rem, 80vw);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28), transparent 62%);
+  pointer-events: none;
 }
 
-.hero .eyebrow {
-  color: var(--orange);
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(3.15rem, 0.7rem + 8vw, 6.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  margin: 0.15rem 0 1rem;
+  text-shadow: 0 0 36px rgba(249, 115, 22, 0.35);
+}
+
+.hero .lede,
+.hero p {
+  max-width: 38rem;
 }
 
 .hero p {
   color: var(--soft);
-  max-width: 40rem;
+}
+
+.hero .lede {
+  color: var(--ink);
 }
 
 .section {
-  padding: clamp(1.75rem, 4vw, 3rem) 0 0.25rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 0.25rem;
 }
 
 .split {
@@ -255,52 +325,72 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.55rem 1.15rem;
+  min-height: 48px;
+  padding: 0.6rem 1.25rem;
   border: 2px solid var(--orange);
   border-radius: 999px;
   background: var(--orange);
   color: var(--charcoal);
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.35);
 }
 
 .button-secondary {
   background: transparent;
-  color: #fff;
-  border-color: #fff;
+  color: var(--ink);
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35), 0 0 18px rgba(249, 115, 22, 0.12);
 }
 
 main a.button,
-main a.button:visited {
+main a.button:visited,
+main a.button:hover {
   color: var(--charcoal);
   text-decoration: none;
 }
 
 main a.button-secondary,
 main a.button-secondary:visited {
-  color: #fff;
+  color: var(--ink);
+}
+
+main a.button-secondary:hover {
+  color: var(--ink);
+  background: rgba(249, 115, 22, 0.14);
 }
 
 .button:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.15em;
+  background: var(--orange-hot);
+  border-color: var(--orange-hot);
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.55);
+}
+
+.button-secondary:hover {
+  background: rgba(249, 115, 22, 0.14);
+  border-color: var(--orange-tint);
 }
 
 .card,
 .address-block {
-  background: #fff;
+  background:
+    linear-gradient(180deg, rgba(249, 115, 22, 0.08), rgba(17, 24, 39, 0.2)),
+    var(--charcoal);
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 1.15rem 1.2rem 1.25rem;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.08), 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 .card h2,
@@ -308,12 +398,62 @@ main a.button-secondary:visited {
   margin-top: 0.25rem;
 }
 
+.showcase {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(249, 115, 22, 0.75);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(249, 115, 22, 0.32), transparent 62%),
+    linear-gradient(165deg, #1c2433 0%, #111827 48%, #0c1220 100%);
+  box-shadow:
+    0 0 0 1px rgba(249, 115, 22, 0.25),
+    0 0 48px rgba(249, 115, 22, 0.16),
+    0 22px 50px rgba(0, 0, 0, 0.4);
+}
+
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), rgba(249, 115, 22, 0));
+}
+
+.card.showcase {
+  padding: 1.5rem 1.35rem 1.35rem;
+}
+
+.card.showcase h3 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.2rem);
+  letter-spacing: -0.035em;
+}
+
+article.showcase {
+  margin-top: 0.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 1.5rem;
+  border: 0;
+  border-top: 1px solid rgba(249, 115, 22, 0.55);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.55);
+  border-radius: 0;
+  box-shadow: inset 0 0 90px rgba(249, 115, 22, 0.07);
+}
+
+article.showcase h2 {
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.1rem);
+  letter-spacing: -0.045em;
+  margin-top: 0.4rem;
+}
+
 .note {
-  background: var(--charcoal);
-  color: #fff;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--ink);
   padding: 1rem 1.15rem;
+  border: 1px solid rgba(249, 115, 22, 0.65);
   border-radius: 0.85rem;
   margin: 1.25rem 0;
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.14);
 }
 
 .note strong {
@@ -330,8 +470,7 @@ main a.button-secondary:visited {
 
 .note a,
 .note a:visited {
-  color: #fff;
-  text-decoration-color: var(--orange);
+  color: var(--orange-tint);
 }
 
 .facts {
@@ -342,12 +481,12 @@ main a.button-secondary:visited {
   display: grid;
   grid-template-columns: minmax(7.5rem, 11.5rem) minmax(0, 1fr);
   gap: 0.25rem 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.22);
 }
 
 .facts div:first-child {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(249, 115, 22, 0.22);
 }
 
 .facts dt,
@@ -357,7 +496,9 @@ main a.button-secondary:visited {
 
 .facts dt {
   font-weight: 700;
-  color: var(--orange-ink);
+  color: var(--orange);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
 }
 
 .crumbs ol {
@@ -366,6 +507,8 @@ main a.button-secondary:visited {
   gap: 0.35rem 0.45rem;
   margin: 0 0 1rem;
   color: var(--muted);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
 }
 
 .crumbs li {
@@ -374,13 +517,17 @@ main a.button-secondary:visited {
   align-items: center;
 }
 
+.crumbs a {
+  color: var(--orange-tint);
+}
+
 .crumbs [aria-current="page"] {
-  color: var(--charcoal);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .page-intro {
-  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(1.6rem, 4vw, 2.6rem);
 }
 
 .page-intro h1 {
@@ -388,9 +535,19 @@ main a.button-secondary:visited {
 }
 
 .email-display {
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
-  font-weight: 700;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 800;
   line-height: 1.3;
+}
+
+.email-display a,
+.footer-email a {
+  color: var(--orange);
+}
+
+.email-display a:hover,
+.footer-email a:hover {
+  color: var(--orange-tint);
 }
 
 .email-display a {
@@ -406,11 +563,18 @@ address {
   line-height: 1.5;
 }
 
+main li::marker {
+  color: var(--orange);
+}
+
 .site-footer {
+  position: relative;
+  z-index: 1;
   margin-top: clamp(2rem, 5vw, 3.5rem);
-  background: var(--charcoal);
-  color: #fff;
-  border-top: 4px solid var(--orange);
+  background: #05080f;
+  color: var(--ink);
+  border-top: 3px solid var(--orange);
+  box-shadow: 0 -20px 50px rgba(249, 115, 22, 0.05);
   padding: 2rem 0 calc(2rem + env(safe-area-inset-bottom));
 }
 
@@ -434,6 +598,8 @@ address {
 .address-label {
   margin-bottom: 0.3rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
 }
 
 .site-footer address,
@@ -456,7 +622,7 @@ address {
 .footer-nav a,
 .site-footer a,
 .site-footer a:visited {
-  color: #fff;
+  color: var(--ink);
   text-decoration-color: var(--orange);
 }
 
@@ -465,13 +631,11 @@ address {
   align-items: center;
   min-height: 44px;
   font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.hero :focus-visible,
-.site-footer :focus-visible,
-.note :focus-visible,
-.skip-link:focus-visible {
-  outline-color: #fff;
+.footer-nav a:hover {
+  color: var(--orange-tint);
 }
 
 :target {
@@ -550,6 +714,34 @@ address {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .card,
+  .site-nav a,
+  .footer-nav a {
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .button:hover,
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  body {
+    animation: grid-drift 32s linear infinite;
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 22px 22px, 88px 88px, 88px 88px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -564,11 +756,17 @@ address {
     display: none;
   }
 
-  body {
+  body,
+  body::before {
     display: block;
     background: #fff;
+    background-image: none;
     color: #000;
-    font-size: 12pt;
+    animation: none;
+  }
+
+  body::before {
+    content: none;
   }
 
   .site-header,
@@ -576,26 +774,41 @@ address {
   .note,
   .site-footer,
   .card,
+  .showcase,
   .address-block {
     background: #fff;
     color: #000;
     border-color: #000;
+    box-shadow: none;
   }
 
   .hero {
     padding: 0;
   }
 
+  .hero::after,
+  .showcase::before {
+    content: none;
+  }
+
   .hero h1,
   .hero p,
   .hero .lede,
+  h1,
+  h2,
+  h3,
   .note,
   .note strong,
+  .eyebrow,
+  .facts dt,
   .site-footer,
   .site-footer address,
   .site-footer a,
-  .address-label {
+  .address-label,
+  a,
+  a:visited {
     color: #000;
+    text-shadow: none;
   }
 
   a {
