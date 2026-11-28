@@ -2,7 +2,7 @@
 
 Public website for Kreyer Labs LLC. It is a static site for GitHub Pages at [kreyerlabs.com](https://kreyerlabs.com). `www.kreyerlabs.com` should open the same site: GitHub Pages redirects it to the apex when DNS for both names points at GitHub Pages. The `CNAME` file contains the apex domain only.
 
-No build step is required to publish. GitHub Pages serves the files in the repository root. The site is HTML and CSS. It does not use JavaScript, cookies, analytics, external fonts, or third-party scripts, and it works with JavaScript disabled.
+No build step is required to publish. GitHub Pages serves the files in the repository root. The site is HTML and CSS. It does not use JavaScript, cookies, analytics, external fonts, or third-party scripts, and it works with JavaScript disabled. The home page includes one JSON-LD Organization block for crawlers. That block is data, and the content security policy still sets `script-src 'none'`.
 
 ## Pages
 
@@ -84,8 +84,9 @@ Charcoal `#111827` and orange `#F97316`.
 | --- | --- |
 | `assets/brand/logo-light.png` | Transparent wordmark for light backgrounds. |
 | `assets/brand/logo-dark.png` | Header and footer. Transparent wordmark for the dark theme. |
-| `assets/brand/logo-on-white.png` | Logo on a white plate. Used for the social preview image. |
+| `assets/brand/logo-on-white.png` | Logo on a white plate. |
 | `assets/brand/logo-on-dark.png` | Logo on a charcoal plate. |
+| `assets/brand/og.png` | 1200×630 Open Graph image. The logo on the dark site background. |
 | `favicon.ico`, `assets/favicon-16.png`, `assets/favicon-32.png`, `apple-touch-icon.png` | Icons generated from the K mark in the logo. |
 
 ## Editing a page
