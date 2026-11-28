@@ -308,6 +308,10 @@ p {
   color: var(--soft);
 }
 
+.hero .eyebrow {
+  color: var(--orange);
+}
+
 .hero .lede {
   color: var(--ink);
 }
@@ -626,6 +630,15 @@ main li::marker {
   text-decoration-color: var(--orange);
 }
 
+.site-footer .footer-email a,
+.site-footer .footer-email a:visited {
+  color: var(--orange);
+}
+
+.site-footer .footer-email a:hover {
+  color: var(--orange-tint);
+}
+
 .footer-nav a {
   display: inline-flex;
   align-items: center;
@@ -646,8 +659,9 @@ main li::marker {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding-top: 0.85rem;
-    padding-bottom: 0.35rem;
+    gap: 0.1rem 0.75rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.15rem;
   }
 
   .site-nav,
@@ -656,9 +670,9 @@ main li::marker {
   }
 
   .site-nav ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.1rem;
   }
 
   .site-nav a {
@@ -666,7 +680,7 @@ main li::marker {
   }
 
   :target {
-    scroll-margin-top: 12rem;
+    scroll-margin-top: 8rem;
   }
 }
 
@@ -692,6 +706,7 @@ main li::marker {
 
 @media (max-width: 23rem) {
   .site-nav ul {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

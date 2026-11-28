@@ -62,6 +62,12 @@ BANNED = (
     "facebook.net",
     "apps.apple.com",
 )
+# JSON-LD is data inside a script element. It is not executed, and the CSP
+# keeps script-src 'none'. Only this exact opening tag is treated as data.
+LDJSON_RE = re.compile(
+    r'<script\s+type="application/ld\+json"\s*>.*?</script>',
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 class PageParser(HTMLParser):
@@ -88,7 +94,11 @@ class PageParser(HTMLParser):
             self.images.append(attr)
         if tag == "span" and "data-contact-email" in attr:
             self.contact_spans += 1
-        if tag in {"script", "iframe", "form", "object", "embed"}:
+        if tag == "script":
+            script_type = (attr.get("type") or "").strip().lower()
+            if script_type != "application/ld+json" or "src" in attr:
+                self.bad.append(tag)
+        elif tag in {"iframe", "form", "object", "embed"}:
             self.bad.append(tag)
         for name, value in attrs:
             if value and name.startswith("on"):
@@ -327,7 +337,7 @@ def check_files(errors, email):
         for token in BANNED:
             if token in lowered:
                 err(errors, f"{rel} references {token}.")
-        if "<script" in lowered:
+        if "<script" in LDJSON_RE.sub("", text).lower():
             err(errors, f"{rel} contains a script tag.")
 
 
