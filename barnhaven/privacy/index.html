@@ -9,11 +9,11 @@
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Privacy policy — Barnhaven — Kreyer Labs</title>
-  <meta name="description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
+  <meta name="description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with an email code or Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
   <link rel="canonical" href="https://kreyerlabs.com/barnhaven/privacy/">
   <meta property="og:site_name" content="Kreyer Labs">
   <meta property="og:title" content="Privacy policy — Barnhaven — Kreyer Labs">
-  <meta property="og:description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
+  <meta property="og:description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with an email code or Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kreyerlabs.com/barnhaven/privacy/">
   <meta property="og:image" content="https://kreyerlabs.com/assets/brand/og.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Kreyer Labs. Virginia limited liability company.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy policy — Barnhaven — Kreyer Labs">
-  <meta name="twitter:description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
+  <meta name="twitter:description" content="Privacy policy for Barnhaven, a horse care log from Kreyer Labs LLC. Sign in with an email code or Sign in with Apple. Records and photos are stored with Supabase. Purchases are handled by Apple.">
   <meta name="twitter:image" content="https://kreyerlabs.com/assets/brand/og.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -80,22 +80,40 @@
         <p class="updated">Last updated: November 28, 2026</p>
         <p>Published by Kreyer Labs LLC, a Virginia limited liability company.</p>
         <p>Barnhaven (“the app”) is a horse care log. You can keep each horse’s profile, feeding, and care records in one place, including photos you add.</p>
+        <p>Barnhaven is in development. This policy will be updated before release if anything changes.</p>
         <h2>Information the app uses</h2>
-        <!-- CONFIRM with Apple Dev: the exact data fields stored (profile fields, feeding, care records, photos, account identifiers), whether location or other personal data is collected, and whether any data stays only on the device. -->
-        <p>To provide the app, we use the account you sign in with and the horse care information you enter, such as horse profiles, feeding and care records, and photos you add.</p>
+        <p>To provide the app, we use the information below. The app does not collect location.</p>
+        <h3>Account</h3>
+        <p>Your name, email address, and roles.</p>
+        <h3>Barn</h3>
+        <p>The barn name, staff list, and time zone.</p>
+        <h3>Horse profiles and care records</h3>
+        <p>Feeding, supplements, medications, vaccines, deworming, farrier, dental, vet visits, injuries, Coggins, appetite and condition notes, and daily check-ins. You may also add optional photos and notes, care change requests and comments, and reports and blocks used for moderation.</p>
         <h2>Accounts and sign-in</h2>
-        <!-- CONFIRM with Apple Dev: what account information Sign in with Apple provides (for example a name or email, including a private relay address) and what is stored for the account. -->
-        <p>Barnhaven uses Sign in with Apple to create and sign in to an account. Sign-in emails are sent by Resend on our behalf.</p>
+        <p>You can sign in with an email one-time code or with Sign in with Apple. There are no passwords. Sign-in emails are sent by Resend on our behalf.</p>
+        <p>If you use Sign in with Apple, the app receives the name and email address, or Apple’s private relay address, that you choose to share.</p>
         <h2>Where records are stored</h2>
-        <p>Your account, horse care records, and photos are stored by Supabase, which provides authentication, the database, and photo storage for the app.</p>
+        <p>Your account, barn and horse care records, and photos are stored by Supabase, which provides authentication, the database, and photo storage for the app.</p>
         <!-- CONFIRM with Brett: Supabase hosting region. -->
         <p>The region where Supabase hosts this data will be stated on this page once it is set.</p>
+        <p>The app does not collect location. GPS and other EXIF location data are stripped from photos. An offline queue can stay on your device until the next sync.</p>
+        <h2>Who can see your data</h2>
+        <p>Access controls limit each horse’s data to that horse’s current owners and current barn. Photos are kept in private storage and are opened with short-lived links.</p>
+        <p>If a horse moves to another barn, the previous barn loses access at midnight in the barn’s time zone. Owners can share a Care Status Sheet PDF themselves.</p>
         <h2>Notifications</h2>
-        <!-- CONFIRM with Apple Dev: what push notifications are used for, and that they are optional. -->
-        <p>If you allow notifications, push notifications are sent through Apple Push Notification service (APNs). They are sent from a Supabase Edge Function directly to APNs.</p>
+        <p>If you allow notifications, push notifications are sent for care updates and requests. They are sent through Apple Push Notification service (APNs) from a Supabase Edge Function. You can turn them off in iOS Settings.</p>
         <h2>Purchases</h2>
-        <!-- CONFIRM with Apple Dev: whether the app has any in-app purchases or subscriptions, and the product names. Do not publish prices. Purchases use StoreKit 2 and are handled by Apple; do not name other processors. -->
-        <p>If you buy something in the app, the purchase is processed entirely by Apple through the App Store. We do not see your payment details or Apple ID. The app only asks the App Store whether this Apple ID owns the purchase.</p>
+        <p>Barns can buy a subscription through Apple. Owners are always free. Apple handles payment. We do not see your payment details or Apple ID. The app only asks the App Store whether this Apple ID owns the purchase.</p>
+        <h2>Export and deletion</h2>
+        <p>The export is a Care Status Sheet PDF. Owners can share that PDF themselves.</p>
+        <p>You can delete your account in the app. Deletion is completed within 30 days, and the steps depend on your role:</p>
+        <ul>
+          <li>A primary owner receives an export first, and must transfer the Primary role if there is a co-owner.</li>
+          <li>A co-owner or a viewer can delete their account.</li>
+          <li>If a staff member’s account is deleted, their structured care facts stay in the records, labeled “former staff member.”</li>
+          <li>A manager must hand off the role or close the barn.</li>
+        </ul>
+        <p>If you used Sign in with Apple, those tokens are revoked. If the barn has an Apple subscription, cancel it separately through Apple.</p>
         <h2>Third parties</h2>
         <p>The companies that process data for the app are:</p>
         <ul>
@@ -104,9 +122,6 @@
           <li>Resend, for sign-in emails</li>
         </ul>
         <p>The app does not include analytics or crash-reporting software, and it contains no advertising or tracking software.</p>
-        <h2>Your account</h2>
-        <!-- CONFIRM with Apple Dev: whether the app can export records or delete an account in the app, and the steps. -->
-        <p>If you want a copy of your records, or you want your account deleted, email <span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span>. In-app steps will be added here once they are confirmed.</p>
         <h2>Website hosting</h2>
         <p>This privacy policy and the <a href="/barnhaven/support/">Barnhaven support page</a> are part of the Kreyer Labs website and are hosted on GitHub Pages. As with any website, GitHub may process standard request logs (such as your IP address) when your browser loads the pages. We do not have access to those logs. The <a href="/privacy/">website privacy policy</a> covers kreyerlabs.com itself.</p>
         <h2>Children</h2>
@@ -115,6 +130,7 @@
         <h2>Changes</h2>
         <p>If this policy ever changes, the new version will be posted on this page with a new date.</p>
         <h2>Contact</h2>
+        <!-- CONFIRM with Brett: support email is still being confirmed; using brett@kreyerlabs.com for now. -->
         <p>Questions about this policy: <span data-contact-email><a href="mailto:brett@kreyerlabs.com">brett@kreyerlabs.com</a></span>. See also the <a href="/barnhaven/support/">support page</a>.</p>
         <address>
           Kreyer Labs LLC<br>
