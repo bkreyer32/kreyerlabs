@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070B14">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <meta name="format-detection" content="telephone=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self' https://buttondown.com">
   <title>Kreyer Labs — A Pocket-Sized Solution. Apps Built for You.</title>
   <meta name="description" content="A Pocket-Sized Solution. Apps Built for You. Kreyer Labs is a small, independent app studio in Virginia that designs and builds iPhone apps.">
   <link rel="canonical" href="https://kreyerlabs.com/">
@@ -113,6 +113,26 @@
         </ul>
       </div>
     </section>
+    <section class="section signup" id="updates" aria-labelledby="updates-heading">
+      <div class="wrap">
+        <div class="card signup-card">
+          <div class="measure">
+            <h2 id="updates-heading">Get app news by email</h2>
+            <p>An occasional email about Train 21, Station Eight, and Barnhaven: new releases and major updates. No ads, and we never sell your address.</p>
+          </div>
+          <!-- SIGNUP PLACEHOLDER: no email provider account exists yet. The form action below is a placeholder and must be replaced with the provider's form URL before this is published. -->
+          <form class="signup-form" method="post" action="https://PROVIDER_FORM_URL_PLACEHOLDER">
+            <label for="signup-email">Email address</label>
+            <div class="signup-row">
+              <input id="signup-email" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="signup-note">
+              <button class="button" type="submit">Subscribe</button>
+            </div>
+            <p class="signup-note" id="signup-note">We email a confirmation link first. Every email has an unsubscribe link.</p>
+          </form>
+          <p class="signup-more"><a href="/updates/">How the list works</a></p>
+        </div>
+      </div>
+    </section>
     <section class="section" id="about">
       <div class="wrap">
         <div class="measure">
@@ -167,9 +187,10 @@
     <section class="section" id="privacy-approach">
       <div class="wrap measure">
         <h2>Privacy</h2>
-        <p>This website is static. It does not use cookies, analytics, or third-party scripts. Email sent to Kreyer Labs is used only to reply.</p>
+        <p>This website is static. It does not use cookies, analytics, or third-party scripts. Email sent to Kreyer Labs is used only to reply. If you join the app news list, your address is used only for that.</p>
         <ul>
           <li><a href="/privacy/">Website privacy policy</a></li>
+          <li><a href="/updates/">App news by email</a></li>
         </ul>
       </div>
     </section>

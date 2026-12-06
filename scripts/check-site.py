@@ -3,6 +3,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import os
 import re
 import sys
 from urllib.parse import quote, unquote, urlparse
@@ -56,6 +57,8 @@ CURRENT = {
     "apps/train-21/index.html": "/apps/train-21/",
     "apps/station-eight/index.html": "/apps/station-eight/",
     "apps/barnhaven/index.html": "/apps/barnhaven/",
+    "updates/index.html": None,
+    "updates/thanks/index.html": None,
     "terms/index.html": None,
     "train21/privacy/index.html": None,
     "train21/support/index.html": None,
@@ -83,6 +86,16 @@ CONSULT_ALLOWED = {
     "terms/index.html",
 }
 HOSTS = {"kreyerlabs.com", "www.kreyerlabs.com"}
+# The app news signup is the only form on the site. It is a plain HTML form
+# (method post, no script). Every other page keeps form-action 'none'.
+SIGNUP_PAGES = {"index.html", "updates/index.html"}
+SIGNUP_CSP = "form-action 'self' https://buttondown.com"
+NO_FORM_CSP = "form-action 'none'"
+SIGNUP_PLACEHOLDER = "https://PROVIDER_FORM_URL_PLACEHOLDER"
+SIGNUP_ALLOWED_HOSTS = {"buttondown.com"}
+# Provider redirect target. Not linked from the site, so it is exempt from the
+# reachability check, and it is noindex like 404.html.
+NOINDEX_PAGES = {"404.html", "updates/thanks/index.html"}
 OFFSITE_HOSTS = {"barnhaven.app"}
 BANNED = (
     "googletagmanager",
@@ -114,6 +127,10 @@ class PageParser(HTMLParser):
         self.has_main = False
         self.contact_spans = 0
         self.stylesheets = []
+        self.forms = []
+        self.inputs = []
+        self.labels = []
+        self.buttons = 0
 
     def handle_starttag(self, tag, attrs):
         attr = {key: value for key, value in attrs}
@@ -131,8 +148,16 @@ class PageParser(HTMLParser):
             script_type = (attr.get("type") or "").strip().lower()
             if script_type != "application/ld+json" or "src" in attr:
                 self.bad.append(tag)
-        elif tag in {"iframe", "form", "object", "embed"}:
+        elif tag == "form":
+            self.forms.append(attr)
+        elif tag == "input":
+            self.inputs.append(attr)
+        elif tag == "label" and attr.get("for"):
+            self.labels.append(attr["for"])
+        elif tag in {"iframe", "object", "embed"}:
             self.bad.append(tag)
+        if tag == "button":
+            self.buttons += 1
         for name, value in attrs:
             if value and name.startswith("on"):
                 self.bad.append(name)
@@ -271,10 +296,11 @@ def check_structure(errors, parsed, email):
                 err(errors, f"{rel} has an image without alt text.")
             if not image.get("src"):
                 err(errors, f"{rel} has an image without a src.")
-        if rel != "404.html" and 'name="robots" content="noindex"' in text:
+        if rel not in NOINDEX_PAGES and 'name="robots" content="noindex"' in text:
             err(errors, f"{rel} is marked noindex.")
-        if rel == "404.html" and 'name="robots" content="noindex"' not in text:
-            err(errors, "404.html should be noindex.")
+        if rel in NOINDEX_PAGES and 'name="robots" content="noindex"' not in text:
+            err(errors, f"{rel} should be noindex.")
+        check_forms(errors, rel, parser, text)
         if rel != "404.html":
             canonical = f"https://kreyerlabs.com{public_path(path)}"
             if f'rel="canonical" href="{canonical}"' not in text:
@@ -302,6 +328,53 @@ def check_structure(errors, parsed, email):
         err(errors, "Footers are not identical across pages.")
 
 
+CSP_RE = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"')
+
+
+def check_forms(errors, rel, parser, text):
+    """Only the app news signup may have a form, and only with the narrow CSP."""
+    match = CSP_RE.search(text)
+    csp = match.group(1) if match else ""
+    if "script-src 'none'" not in csp:
+        err(errors, f"{rel} must keep script-src 'none' in its content security policy.")
+    if rel not in SIGNUP_PAGES:
+        if parser.forms or parser.inputs or parser.buttons:
+            err(errors, f"{rel} has a form control but is not a signup page.")
+        if NO_FORM_CSP not in csp:
+            err(errors, f"{rel} must keep {NO_FORM_CSP} in its content security policy.")
+        return
+    if SIGNUP_CSP not in csp:
+        err(errors, f"{rel} must use {SIGNUP_CSP} in its content security policy.")
+    if len(parser.forms) != 1:
+        err(errors, f"{rel} must have exactly one signup form, found {len(parser.forms)}.")
+        return
+    form = parser.forms[0]
+    if (form.get("method") or "").lower() != "post":
+        err(errors, f"{rel} signup form must use method=post.")
+    for banned in ("target", "onsubmit", "enctype"):
+        if banned in form:
+            err(errors, f"{rel} signup form must not set {banned}.")
+    action = form.get("action") or ""
+    if action == SIGNUP_PLACEHOLDER:
+        print(f"WARNING: {rel} still has the signup placeholder action. Do not publish until it is replaced.")
+        if os.environ.get("REQUIRE_LIVE_SIGNUP"):
+            err(errors, f"{rel} signup form action is still the placeholder.")
+    else:
+        host = urlparse(action)
+        if host.scheme != "https" or host.netloc not in SIGNUP_ALLOWED_HOSTS:
+            err(errors, f"{rel} signup form action must be https on {sorted(SIGNUP_ALLOWED_HOSTS)}.")
+    emails = [i for i in parser.inputs if (i.get("type") or "").lower() == "email"]
+    if len(emails) != 1 or "required" not in emails[0]:
+        err(errors, f"{rel} signup form needs one required email input.")
+    elif emails[0].get("id") not in parser.labels:
+        err(errors, f"{rel} signup email input needs a visible label.")
+    others = [i for i in parser.inputs if (i.get("type") or "").lower() != "email"]
+    if others or parser.buttons != 1:
+        err(errors, f"{rel} signup form must be one email input and one submit button.")
+    if 'name="referrer" content="same-origin"' not in text:
+        err(errors, f"{rel} should set the referrer policy to same-origin so the provider receives a valid Origin.")
+
+
 def check_reachable(errors, parsed):
     start = ROOT / "index.html"
     seen = set()
@@ -326,7 +399,7 @@ def check_reachable(errors, parsed):
                 stack.append(target)
     for path in parsed:
         rel = path.relative_to(ROOT).as_posix()
-        if rel == "404.html":
+        if rel in NOINDEX_PAGES:
             continue
         if path not in seen:
             err(errors, f"{rel} is not reachable from the home page.")
