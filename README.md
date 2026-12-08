@@ -23,6 +23,8 @@ No build step is required to publish. GitHub Pages serves the files in the repos
 | `/train21/support/` | `train21/support/index.html` | Train 21 support and FAQ |
 | `/station-eight/support/` | `station-eight/support/index.html` | Station Eight support and FAQ |
 | `/barnhaven/support/` | `barnhaven/support/index.html` | Barnhaven support and FAQ |
+| `/updates/` | `updates/index.html` | App news by email: what the list is, how it works, and the signup form |
+| `/updates/thanks/` | `updates/thanks/index.html` | Check your email. Noindex. The email provider redirects here after signup and after confirmation |
 | `/contact/` | `contact/index.html` | Email, custom app ideas, and the mailing address |
 | (unknown URL) | `404.html` | Not found. Paths inside this file are root-absolute so they still work when GitHub Pages serves it for a missing URL. |
 
@@ -54,13 +56,31 @@ python3 -m http.server 8080
 
 Open `http://127.0.0.1:8080/`. Root-absolute links such as `/assets/css/site.css` need the server to be rooted at this directory.
 
+## App news signup
+
+The home page (`#updates`) and `/updates/` have a plain HTML signup form. It has no script, so it works with `script-src 'none'`. The browser posts the email address straight to the email provider.
+
+Status: **wired to Buttondown, still a draft.** Brett created the Buttondown account (username `kreyerlabs`). Both forms now post to `https://buttondown.com/api/emails/embed-subscribe/kreyerlabs`, the same action as the subscribe form on `https://buttondown.com/kreyerlabs`. The pull request is still a draft and unmerged.
+
+Before going live:
+
+1. Do one test signup with a throwaway address and confirm the confirmation email arrives.
+2. Check the redirect. In Buttondown, **Settings → Subscribing → Redirects** has **After subscribing** and **After confirming**. Set both to `https://kreyerlabs.com/updates/thanks/` so people come back to our page.
+3. Review the privacy-page email-list wording (the `DRAFT for Brett` comment) and remove that comment.
+4. Run `REQUIRE_LIVE_SIGNUP=1 python3 scripts/check-site.py`.
+5. Merge only after Brett's yes.
+
+Only the two signup pages allow `form-action 'self' https://buttondown.com`. Every other page keeps `form-action 'none'`, and `scripts/check-site.py` enforces that. The signup pages use `referrer` `same-origin` instead of `no-referrer` so the browser still sends a valid `Origin` header with the post and sends no referrer to other sites.
+
+`REQUIRE_LIVE_SIGNUP=1` makes `scripts/check-site.py` fail if a form action is still the old placeholder `https://PROVIDER_FORM_URL_PLACEHOLDER`.
+
 ## Checks
 
 ```bash
 python3 scripts/check-site.py
 ```
 
-The script checks that internal links and fragment ids resolve, that every page is reachable from the home page, that the footer matches, and that the contact address matches `includes/contact-email.txt`.
+The script checks that internal links and fragment ids resolve, that every page is reachable from the home page, that the footer matches, and that the contact address matches `includes/contact-email.txt`, and that the signup form appears only on the two signup pages with the narrow content security policy.
 
 HTML and CSS can be checked with the [Nu Html Checker](https://validator.github.io/validator/):
 

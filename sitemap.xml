@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kreyerlabs.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://kreyerlabs.com/apps/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://kreyerlabs.com/privacy/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://kreyerlabs.com/support/</loc>
@@ -63,5 +63,9 @@
   <url>
     <loc>https://kreyerlabs.com/barnhaven/support/</loc>
     <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://kreyerlabs.com/updates/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
