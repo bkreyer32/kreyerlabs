@@ -60,17 +60,19 @@ Open `http://127.0.0.1:8080/`. Root-absolute links such as `/assets/css/site.css
 
 The home page (`#updates`) and `/updates/` have a plain HTML signup form. It has no script, so it works with `script-src 'none'`. The browser posts the email address straight to the email provider.
 
-Status: **preview only.** No provider account exists, so the form action is `https://PROVIDER_FORM_URL_PLACEHOLDER`. That address does not resolve, so a submit goes nowhere. Do not publish until it is replaced. `REQUIRE_LIVE_SIGNUP=1 python3 scripts/check-site.py` fails while the placeholder is present.
+Status: **wired to Buttondown, still a draft.** Brett created the Buttondown account (username `kreyerlabs`). Both forms now post to `https://buttondown.com/api/emails/embed-subscribe/kreyerlabs`, the same action as the subscribe form on `https://buttondown.com/kreyerlabs`. The pull request is still a draft and unmerged.
 
-To go live, after the provider account exists:
+Before going live:
 
-1. Replace the `action` on both forms with the provider's form URL.
-2. If the provider is not Buttondown, change `https://buttondown.com` in the `form-action` of the two signup pages, in `SIGNUP_CSP` and `SIGNUP_ALLOWED_HOSTS` in `scripts/check-site.py`, and in the privacy page text.
-3. Set the provider's redirect URLs to `https://kreyerlabs.com/updates/thanks/`.
-4. Remove the HTML comments that start with `SIGNUP PLACEHOLDER` and `DRAFT for Brett`.
-5. Run `REQUIRE_LIVE_SIGNUP=1 python3 scripts/check-site.py`.
+1. Do one test signup with a throwaway address and confirm the confirmation email arrives.
+2. Check the redirect. In Buttondown, **Settings → Subscribing → Redirects** has **After subscribing** and **After confirming**. Set both to `https://kreyerlabs.com/updates/thanks/` so people come back to our page.
+3. Review the privacy-page email-list wording (the `DRAFT for Brett` comment) and remove that comment.
+4. Run `REQUIRE_LIVE_SIGNUP=1 python3 scripts/check-site.py`.
+5. Merge only after Brett's yes.
 
 Only the two signup pages allow `form-action 'self' https://buttondown.com`. Every other page keeps `form-action 'none'`, and `scripts/check-site.py` enforces that. The signup pages use `referrer` `same-origin` instead of `no-referrer` so the browser still sends a valid `Origin` header with the post and sends no referrer to other sites.
+
+`REQUIRE_LIVE_SIGNUP=1` makes `scripts/check-site.py` fail if a form action is still the old placeholder `https://PROVIDER_FORM_URL_PLACEHOLDER`.
 
 ## Checks
 
