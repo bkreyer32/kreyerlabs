@@ -300,6 +300,13 @@ p {
   text-shadow: none;
 }
 
+/* iPhone widths: slightly smaller hero headline so "A Pocket-Sized Solution." stays on one line (DEC-013). */
+@media (max-width: 30rem) {
+  .hero h1 {
+    font-size: 1.84375rem; /* 29.5px */
+  }
+}
+
 .hero .lede,
 .hero p {
   max-width: 38rem;
