@@ -97,6 +97,16 @@ SIGNUP_ALLOWED_HOSTS = {"buttondown.com"}
 # reachability check, and it is noindex like 404.html.
 NOINDEX_PAGES = {"404.html", "updates/thanks/index.html"}
 OFFSITE_HOSTS = {"barnhaven.app"}
+# Short app URLs (/train21/, /station-eight/, /barnhaven/). GitHub Pages cannot
+# send a server redirect and the CSP blocks scripts, so each is a small noindex
+# page with a meta refresh and a visible link to the app page. Their canonical
+# points at the app page, and they stay out of sitemap.xml. They
+# have no header, footer, or contact block and are not linked from the site.
+REDIRECT_PAGES = {
+    "train21/index.html": "/apps/train-21/",
+    "station-eight/index.html": "/apps/station-eight/",
+    "barnhaven/index.html": "/apps/barnhaven/",
+}
 BANNED = (
     "googletagmanager",
     "google-analytics",
@@ -263,11 +273,45 @@ def check_links(errors, parsed):
                 err(errors, f"{rel} links to #{fragment} on a non-HTML file.")
 
 
+def check_redirect_page(errors, rel, parser, text):
+    """A short app URL must refresh to its app page and point its canonical there."""
+    target = REDIRECT_PAGES[rel]
+    refresh = f'<meta http-equiv="refresh" content="0; url={target}">'
+    if refresh not in text:
+        err(errors, f"{rel} is missing the meta refresh to {target}.")
+    if f'<link rel="canonical" href="https://kreyerlabs.com{target}">' not in text:
+        err(errors, f"{rel} must set its canonical to https://kreyerlabs.com{target}.")
+    if 'name="robots" content="noindex"' not in text:
+        err(errors, f"{rel} should be noindex.")
+    if not re.search(r"<title>[^<]+</title>", text):
+        err(errors, f"{rel} is missing a title.")
+    if ("a", "href", target) not in parser.refs:
+        err(errors, f"{rel} is missing a visible link to {target}.")
+    if not (ROOT / target.strip("/") / "index.html").is_file():
+        err(errors, f"{rel} redirects to a missing page: {target}")
+    if parser.h1 != 1:
+        err(errors, f"{rel} has {parser.h1} h1 elements.")
+    if not parser.has_main:
+        err(errors, f"{rel} is missing <main id=\"content\">.")
+    if parser.bad:
+        err(errors, f"{rel} contains disallowed markup: {', '.join(parser.bad)}")
+    if 'lang="en"' not in text:
+        err(errors, f"{rel} is missing lang=\"en\".")
+    if "viewport" not in text:
+        err(errors, f"{rel} is missing a viewport meta tag.")
+    if "/assets/css/site.css" not in parser.stylesheets:
+        err(errors, f"{rel} does not use the site stylesheet.")
+    check_forms(errors, rel, parser, text)
+
+
 def check_structure(errors, parsed, email):
     footers = {}
     for path, parser in parsed.items():
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
+        if rel in REDIRECT_PAGES:
+            check_redirect_page(errors, rel, parser, text)
+            continue
         if parser.h1 != 1:
             err(errors, f"{rel} has {parser.h1} h1 elements.")
         if not parser.has_main:
@@ -399,7 +443,7 @@ def check_reachable(errors, parsed):
                 stack.append(target)
     for path in parsed:
         rel = path.relative_to(ROOT).as_posix()
-        if rel in NOINDEX_PAGES:
+        if rel in NOINDEX_PAGES or rel in REDIRECT_PAGES:
             continue
         if path not in seen:
             err(errors, f"{rel} is not reachable from the home page.")
@@ -429,6 +473,9 @@ def check_files(errors, email):
             continue
         if file_for_url(parsed.path or "/") is None:
             err(errors, f"Sitemap URL does not match a page: {loc}")
+        for redirect_rel in REDIRECT_PAGES:
+            if (parsed.path or "/") == public_path(ROOT / redirect_rel):
+                err(errors, f"Sitemap lists a redirect page: {loc}")
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
@@ -491,7 +538,7 @@ def main():
         print("\n".join(errors))
         sys.exit(1)
     files = html_files()
-    known = {Path(rel).as_posix() for rel in CURRENT}
+    known = {Path(rel).as_posix() for rel in CURRENT} | set(REDIRECT_PAGES)
     found = {path.relative_to(ROOT).as_posix() for path in files}
     if found != known:
         err(errors, f"Unexpected HTML files: {sorted(found - known)} missing {sorted(known - found)}")
