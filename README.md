@@ -13,7 +13,7 @@ No build step is required to publish. GitHub Pages serves the files in the repos
 | `/apps/train-21/` | `apps/train-21/index.html` | Train 21: Blackjack Trainer |
 | `/apps/station-eight/` | `apps/station-eight/index.html` | Station Eight |
 | `/apps/barnhaven/` | `apps/barnhaven/index.html` | Barnhaven |
-| `/custom-apps/` | `custom-apps/index.html` | $500 discovery, credited toward a build within 60 days. Builds from $2,500 |
+| `/custom-apps/` | `custom-apps/index.html` | $500 discovery, credited toward a build within 60 days. Fixed-price builds: custom quote based on scope. Optional monthly care plan from $150/month |
 | `/terms/` | `terms/index.html` | Custom App Request Terms |
 | `/privacy/` | `privacy/index.html` | Privacy policy for this website |
 | `/train21/privacy/` | `train21/privacy/index.html` | Privacy policy for Train 21 |
